@@ -1,0 +1,20 @@
+<?php
+use Illuminate\Support\Facades\Route; use App\Http\Controllers\PartyController;
+Route::get('/',[PartyController::class,'home'])->name('home');
+Route::get('/display',[PartyController::class,'display'])->name('display');
+Route::get('/admin',[PartyController::class,'admin'])->name('admin');
+Route::post('/admin/login',[PartyController::class,'login'])->name('admin.login');
+Route::post('/admin/logout',[PartyController::class,'logout'])->middleware('auth')->name('admin.logout');
+Route::post('/messages',[PartyController::class,'submit'])->name('messages.submit');
+Route::get('/display/data',[PartyController::class,'displayData']);
+Route::middleware('auth')->prefix('admin')->group(function(){
+ Route::get('/messages',[PartyController::class,'messages']);
+ Route::put('/messages/{message}',[PartyController::class,'updateMessage']);
+ Route::delete('/messages/{message}',[PartyController::class,'deleteMessage']);
+ Route::post('/messages/display',[PartyController::class,'displayMessage']);
+ Route::post('/display/clear',[PartyController::class,'clearDisplay']);
+ Route::post('/messages/clear-all',[PartyController::class,'clearAll']);
+ Route::post('/display/settings',[PartyController::class,'updateDisplaySettings']);
+ Route::get('/submission-settings',[PartyController::class,'cooldown']);
+ Route::put('/submission-settings',[PartyController::class,'updateCooldown']);
+});
